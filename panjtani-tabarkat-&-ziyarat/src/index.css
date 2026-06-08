@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Libre Caslon Text", serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-cinzel: "Cinzel", serif;
+}
+
+/* Custom transitions and scroll effects */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fcf9f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5e2e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #dfb76c;
+}
+
+/* Elegant geometric grid pattern */
+.geometric-pattern {
+  background-image: radial-gradient(var(--secondary) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  opacity: 0.05;
+}
+
+/* --- Mobile Responsive Adjustments --- */
+@media (max-width: 768px) {
+  /* Fluid form inputs and text areas inside mobile panels to enforce full-width layout */
+  input[type="text"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 44px !important; /* Premium touch target size */
+  }
+
+  /* Ensure spacing scales down beautifully on high-resolution touch displays */
+  #seller-admin-panel {
+    padding-left: clamp(10px, 3vw, 20px) !important;
+    padding-right: clamp(10px, 3vw, 20px) !important;
+  }
+}
+
+/* --- Mobile-First Responsive Product Grid & Touch Calculations --- */
+#storefront-product-grid {
+  display: grid !important;
+  /* Computational grid layout: automatically maps 1 column on micro-displays, 2 columns on smartphones, and up to 4 on wide desktops */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)) !important;
+  gap: clamp(12px, 2.5vw, 24px) !important;
+  padding: clamp(10px, 3vw, 20px) !important;
+}
+
+/* Fluid Asset Packaging & Sharp Rendering presets */
+.product-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.product-card img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1/1 !important; /* Perfect square layout matching the dynamic request */
+  object-fit: cover !important;
+  image-rendering: -webkit-optimize-contrast !important; /* High-contrast sharp jewelry detail preservation */
+}
+
+/* Comfortable Touch Targets for Storefront CTA Buttons */
+@media (max-width: 768px) {
+  .product-card button {
+    min-height: 44px !important; /* Strict 44px thumb-tapping height requirement */
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    font-size: 10px !important;
+  }
+}
+
+
